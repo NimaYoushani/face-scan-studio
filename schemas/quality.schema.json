@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://facescan.local/schemas/quality.schema.json",
+  "title": "quality.json",
+  "description": "Session quality: independent dimensions (unknown = null), explicit limitations, frame counters and the thresholds used. There is deliberately NO aggregate score.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scan_id",
+    "status",
+    "status_rule",
+    "dimensions",
+    "limitations",
+    "frame_counts",
+    "selected_frames",
+    "thresholds"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "scan_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/quality_status"
+    },
+    "status_rule": {
+      "type": "string"
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "face_detection",
+        "landmark_visibility",
+        "pose_coverage",
+        "sharpness",
+        "exposure",
+        "occlusion",
+        "temporal_stability",
+        "multi_view_consistency"
+      ],
+      "additionalProperties": false,
+      "description": "Exactly these eight independent dimensions. Adding an aggregate/overall score is not allowed (spec §34).",
+      "properties": {
+        "face_detection": {
+          "$ref": "#/$defs/dimension"
+        },
+        "landmark_visibility": {
+          "$ref": "#/$defs/dimension"
+        },
+        "pose_coverage": {
+          "$ref": "#/$defs/dimension"
+        },
+        "sharpness": {
+          "$ref": "#/$defs/dimension"
+        },
+        "exposure": {
+          "$ref": "#/$defs/dimension"
+        },
+        "occlusion": {
+          "$ref": "#/$defs/dimension"
+        },
+        "temporal_stability": {
+          "$ref": "#/$defs/dimension"
+        },
+        "multi_view_consistency": {
+          "$ref": "#/$defs/dimension"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "frame_counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "frame_quality_status_histogram": {
+      "type": "object"
+    },
+    "frame_warning_histogram": {
+      "type": "object"
+    },
+    "rates": {
+      "type": "object"
+    },
+    "selected_frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "frame_id",
+          "stage",
+          "score",
+          "pose",
+          "quality"
+        ]
+      }
+    },
+    "fusion_views": {
+      "type": "array"
+    },
+    "thresholds": {
+      "type": "object",
+      "required": [
+        "quality",
+        "guided"
+      ]
+    },
+    "confidence_definition": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit",
+        "status",
+        "formula"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "common.schema.json#/$defs/unit_interval_or_null"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "limited",
+            "poor",
+            "unknown"
+          ]
+        },
+        "formula": {
+          "type": "string",
+          "minLength": 5
+        },
+        "raw": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "unknown"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "ok",
+                  "limited",
+                  "poor"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

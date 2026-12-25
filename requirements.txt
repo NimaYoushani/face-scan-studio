@@ -1,0 +1,2 @@
+# Everything needed to RUN the product. (Development and test extras: requirements-dev.txt)
+-r backend/requirements.txt

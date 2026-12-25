@@ -1,0 +1,9 @@
+{
+  "seq": 42,
+  "t_ms": 123456.5,
+  "w": 64,
+  "h": 48,
+  "jpeg_bytes": 734,
+  "total_bytes": 810,
+  "header_json": "{\"seq\":42,\"t_ms\":123456.5,\"w\":64,\"h\":48,\"mirrored\":false,\"orient\":0}"
+}

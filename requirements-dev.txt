@@ -1,0 +1,7 @@
+# Extras for developing and testing (on top of requirements.txt):   pip install -r requirements-dev.txt
+-r requirements.txt
+
+pytest>=9.1,<10                # backend tests:   cd backend && python -m pytest
+playwright>=1.63,<2            # browser end-to-end test: tests/e2e/run_e2e.py  (then once:  playwright install chromium)
+scipy>=1.18,<2                 # only scripts/gen_synthetic_face.py (rebuilds the synthetic demo head)
+httpx2            # required by starlette.testclient in current Starlette releases

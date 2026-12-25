@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Private data - never commit
+/data/*
+!/data/scans/
+/data/scans/*
+!/data/scans/.gitkeep
+/certificates/*
+!/certificates/.gitkeep
+/backend/storage/*
+!/backend/storage/.gitkeep
+/backend/storage/exports/*
+
+# The MediaPipe model is downloaded by scripts/download_model.py
+/backend/models/*.task
+
+# Node
+frontend/node_modules/
+
+# Test output
+/tests/e2e/out/
+
+# NOTE: frontend/dist is committed ON PURPOSE - it lets the product run without Node.js
+# (it was built without three.js: the 3D viewer then uses its Canvas2D fallback; see README).

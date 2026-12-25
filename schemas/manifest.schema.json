@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://facescan.local/schemas/manifest.schema.json",
+  "title": "manifest.json",
+  "description": "Package inventory: every shipped file (except manifest.json itself) with size, SHA-256 and content type; the schema versions; the presence/absence and reason of every optional file.",
+  "type": "object",
+  "required": ["schema_version", "package_version", "scan_id", "created_at", "generator", "checksum_algorithm", "schema_versions", "files", "optional_files", "calibration_status", "synthetic", "notes"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "package_version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "scan_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "created_at": { "$ref": "common.schema.json#/$defs/iso_datetime" },
+    "generator": { "type": "object", "required": ["name", "version"], "properties": { "name": { "type": "string" }, "version": { "type": "string" } } },
+    "checksum_algorithm": { "const": "sha256" },
+    "schema_versions": {
+      "type": "object",
+      "required": ["manifest", "scan", "landmarks", "measurements", "calibration", "quality", "training_record"],
+      "additionalProperties": { "type": "string", "pattern": "^\\d+\\.\\d+$" }
+    },
+    "files": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["path", "size", "sha256", "content_type", "role"],
+        "properties": {
+          "path": { "$ref": "common.schema.json#/$defs/package_path" }, "size": { "type": "integer", "minimum": 0 }, "sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+          "content_type": { "type": "string", "pattern": "^[a-z]+/[a-z0-9.+\\-]+$" },
+          "role": { "enum": ["metadata", "landmarks", "measurements", "calibration", "quality", "model_glb", "geometry_ply", "report", "preview", "frame", "training", "table"] },
+          "schema": { "type": ["string", "null"] }, "description": { "type": "string" }
+        }
+      }
+    },
+    "optional_files": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["name", "included", "reason"],
+        "properties": { "name": { "type": "string" }, "paths": { "type": "array", "items": { "type": "string" } }, "included": { "type": "boolean" }, "reason": { "type": "string", "minLength": 3 }, "requires_consent": { "type": ["string", "null"] } }
+      }
+    },
+    "calibration_status": { "$ref": "common.schema.json#/$defs/calibration_status" },
+    "synthetic": { "type": "boolean" },
+    "contains": { "type": "object", "properties": { "frames": { "type": "boolean" }, "training_data": { "type": "boolean" }, "report_pdf": { "type": "boolean" } } },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}

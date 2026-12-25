@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://facescan.local/schemas/landmarks.schema.json",
+  "title": "landmarks.json",
+  "description": "Landmark layers kept separate: raw model output, fused multi-view geometry, semantic (named) landmarks, derived points. Every coordinate carries coordinate_space + unit.",
+  "type": "object",
+  "required": ["schema_version", "scan_id", "mapping_version", "landmark_count", "mesh_vertex_count", "naming_note", "model", "layers"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "scan_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "mapping_version": { "type": "string" },
+    "landmark_count": { "type": "integer", "minimum": 4 },
+    "mesh_vertex_count": { "type": "integer", "minimum": 4 },
+    "naming_note": { "type": "string" },
+    "model": { "type": "object" },
+    "layers": {
+      "type": "object",
+      "required": ["raw", "fused", "semantic", "derived"],
+      "properties": {
+        "raw": {
+          "type": "object", "required": ["coordinate_space", "unit", "source", "frames"],
+          "properties": {
+            "coordinate_space": { "const": "mediapipe_relative_3d" }, "unit": { "const": "normalized" }, "source": { "const": "model_output" }, "axes": { "type": "string" },
+            "frames": {
+              "type": "array", "minItems": 1,
+              "items": {
+                "type": "object", "required": ["frame_id", "stage", "pose", "image_size", "points"],
+                "properties": {
+                  "frame_id": { "type": "integer" }, "stage": { "type": "string" }, "pose": { "$ref": "common.schema.json#/$defs/pose" },
+                  "image_size": { "type": "object", "required": ["width", "height"] },
+                  "points": { "type": "array", "minItems": 4, "items": { "$ref": "common.schema.json#/$defs/vec3" } }
+                }
+              }
+            }
+          }
+        },
+        "fused": {
+          "type": "object", "required": ["coordinate_space", "unit", "source", "scale_reference", "frame_ids", "points", "sigma", "confidence", "visible"],
+          "properties": {
+            "coordinate_space": { "const": "face_local_3d" }, "unit": { "const": "relative_unit" }, "source": { "const": "fused_multi_view" },
+            "scale_reference": { "type": "string" }, "axes": { "type": "string" }, "frame_ids": { "type": "array", "items": { "type": "integer" } },
+            "points": { "type": "array", "minItems": 4, "items": { "$ref": "common.schema.json#/$defs/vec3" } },
+            "sigma": { "type": "array", "items": { "oneOf": [ { "type": "number", "minimum": 0 }, { "type": "null" } ] } },
+            "confidence": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/unit_interval_or_null" } },
+            "visible": { "type": "array", "items": { "type": "boolean" } },
+            "views": { "type": "array" }
+          }
+        },
+        "semantic": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/entry_semantic" } },
+        "derived": { "type": "array", "items": { "$ref": "#/$defs/entry_derived" } }
+      }
+    }
+  },
+  "$defs": {
+    "position_mm": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["coordinate_space", "unit", "value", "status", "calibration_profile_id", "scale_relative_uncertainty"],
+          "properties": {
+            "coordinate_space": { "$ref": "common.schema.json#/$defs/coordinate_space" }, "unit": { "const": "mm" },
+            "value": { "$ref": "common.schema.json#/$defs/vec3" }, "status": { "enum": ["estimated", "available"] },
+            "calibration_profile_id": { "$ref": "common.schema.json#/$defs/uuid" },
+            "scale_relative_uncertainty": { "type": ["number", "null"], "minimum": 0 }, "sigma_mm": { "type": ["number", "null"], "minimum": 0 }
+          }
+        }
+      ]
+    },
+    "entry_common": {
+      "type": "object",
+      "required": ["id", "name", "coordinate_space", "unit", "position", "sigma", "confidence", "status", "source", "mapping_version", "position_mm"],
+      "properties": {
+        "id": { "type": "string" }, "name": { "type": "string" }, "name_fa": { "type": ["string", "null"] },
+        "coordinate_space": { "$ref": "common.schema.json#/$defs/coordinate_space" }, "unit": { "$ref": "common.schema.json#/$defs/unit" },
+        "position": { "oneOf": [ { "$ref": "common.schema.json#/$defs/vec3" }, { "type": "null" } ] },
+        "sigma": { "type": ["number", "null"], "minimum": 0 }, "confidence": { "$ref": "common.schema.json#/$defs/unit_interval_or_null" },
+        "status": { "enum": ["available", "low_confidence", "not_visible", "not_available"] },
+        "source": { "type": "string" }, "mapping_version": { "type": "string" }, "position_mm": { "$ref": "#/$defs/position_mm" }
+      },
+      "allOf": [
+        { "if": { "properties": { "position": { "type": "null" } }, "required": ["position"] }, "then": { "properties": { "position_mm": { "type": "null" } } } }
+      ]
+    },
+    "entry_semantic": { "allOf": [ { "$ref": "#/$defs/entry_common" }, { "required": ["index", "region"], "properties": { "index": { "type": "integer", "minimum": 0 }, "region": { "type": "string" } } } ] },
+    "entry_derived": { "allOf": [ { "$ref": "#/$defs/entry_common" }, { "required": ["derivation", "formula", "input_landmark_ids"], "properties": { "derivation": { "type": "string" }, "formula": { "type": "string" }, "input_landmark_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } } } } ] }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://facescan.local/schemas/measurements.schema.json",
+  "title": "measurements.json",
+  "description": "Measurements with explicit unit, status, confidence/uncertainty and definition. Millimetre values exist ONLY with a metric calibration profile (spec §31.2).",
+  "type": "object",
+  "required": ["schema_version", "definition_version", "coordinate_space", "reference_unit", "calibration_status", "calibration_profile_id", "unit_policy", "disclaimer", "status_counts", "measurements"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "definition_version": { "type": "string" },
+    "coordinate_space": { "$ref": "common.schema.json#/$defs/coordinate_space" },
+    "reference_unit": { "type": "string" },
+    "calibration_status": { "$ref": "common.schema.json#/$defs/calibration_status" },
+    "calibration_profile_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "unit_policy": { "type": "string" },
+    "disclaimer": { "type": "string", "minLength": 10 },
+    "status_counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "measurements": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/measurement" } }
+  },
+  "allOf": [
+    {
+      "description": "No metric calibration -> every millimetre measurement is null.",
+      "if": { "properties": { "calibration_status": { "const": "not_calibrated" } }, "required": ["calibration_status"] },
+      "then": { "properties": { "measurements": { "items": { "if": { "properties": { "unit": { "const": "mm" } }, "required": ["unit"] }, "then": { "properties": { "value": { "type": "null" }, "uncertainty": { "type": "null" }, "calibration_profile_id": { "type": "null" } } } } } } }
+    }
+  ],
+  "$defs": {
+    "uncertainty": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "required": ["value", "unit", "kind", "basis"], "properties": { "value": { "type": "number", "minimum": 0 }, "unit": { "enum": ["mm", "ratio"] }, "kind": { "const": "estimated_1sigma" }, "basis": { "type": "string" } } }
+      ]
+    },
+    "measurement": {
+      "type": "object",
+      "required": ["id", "key", "name_fa", "category", "kind", "value", "unit", "status", "uncertainty", "relative", "confidence", "method", "formula", "input_landmark_ids", "definition_version", "coordinate_space", "calibration_profile_id", "warnings"],
+      "properties": {
+        "id": { "type": "string" }, "key": { "type": "string" }, "name_fa": { "type": "string" }, "category": { "type": "string" },
+        "kind": { "enum": ["metric_distance", "ratio", "symmetry"] },
+        "group": { "type": ["string", "null"] },
+        "value": { "type": ["number", "null"] },
+        "unit": { "enum": ["mm", "ratio"] },
+        "status": { "$ref": "common.schema.json#/$defs/measurement_status" },
+        "uncertainty": { "$ref": "#/$defs/uncertainty" },
+        "relative": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "object", "required": ["value", "unit", "reference"], "properties": { "value": { "type": "number" }, "unit": { "const": "ratio" }, "reference": { "const": "face_width" }, "uncertainty": { "$ref": "#/$defs/uncertainty" } } }
+          ]
+        },
+        "confidence": { "$ref": "common.schema.json#/$defs/unit_interval_or_null" },
+        "method": { "type": "string" }, "formula": { "type": "string" }, "definition_note": { "type": ["string", "null"] },
+        "input_landmark_ids": { "type": "array", "items": { "type": "string" } },
+        "definition_version": { "type": "string" },
+        "coordinate_space": { "$ref": "common.schema.json#/$defs/coordinate_space" },
+        "calibration_profile_id": { "oneOf": [ { "$ref": "common.schema.json#/$defs/uuid" }, { "type": "null" } ] },
+        "warnings": { "type": "array", "items": { "type": "object", "required": ["code", "message"] } }
+      },
+      "allOf": [
+        { "description": "A reported millimetre value needs an uncertainty and the calibration profile that produced it.",
+          "if": { "properties": { "unit": { "const": "mm" }, "value": { "type": "number" } }, "required": ["unit", "value"] },
+          "then": { "required": ["uncertainty", "calibration_profile_id"], "properties": { "uncertainty": { "type": "object" }, "calibration_profile_id": { "type": "string" }, "status": { "enum": ["estimated", "available", "low_confidence"] } } } },
+        { "description": "Statuses that mean 'no number' carry value null.",
+          "if": { "properties": { "status": { "enum": ["not_calibrated", "not_visible", "not_available", "failed_validation"] } }, "required": ["status"] },
+          "then": { "properties": { "value": { "type": "null" } } } },
+        { "description": "Millimetre measurements are never 'ratio' typed and vice versa.",
+          "if": { "properties": { "kind": { "enum": ["ratio", "symmetry"] } }, "required": ["kind"] },
+          "then": { "properties": { "unit": { "const": "ratio" } } } },
+        { "if": { "properties": { "kind": { "const": "metric_distance" } }, "required": ["kind"] }, "then": { "properties": { "unit": { "const": "mm" } } } }
+      ]
+    }
+  }
+}

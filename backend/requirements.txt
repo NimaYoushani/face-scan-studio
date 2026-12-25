@@ -1,0 +1,16 @@
+# FaceScan Studio - server dependencies.
+#
+# Install from the project root:   pip install -r requirements.txt
+#
+# The lower bounds are the versions the project was written and tested with (Python 3.13). Newer releases of the same
+# major version are expected to work but were not tested here.
+
+starlette>=1.7,<2              # web framework (REST + WebSocket). FastAPI is NOT used.
+uvicorn[standard]>=0.54,<1     # ASGI server. "[standard]" brings `websockets`, which the phone's frame stream needs.
+mediapipe>=0.10.32,<0.11       # Face Landmarker. It installs OpenCV (cv2) itself: do not add `opencv-python` next to it.
+numpy>=2.5,<3
+jsonschema>=4.26,<5            # JSON Schema (draft 2020-12) validation of every exported file
+referencing>=0.37
+pypdf>=6.17                    # the package validator opens report.pdf
+reportlab>=5.0,<6              # report.pdf
+cryptography>=50               # scripts/make_cert.py: the HTTPS certificate the phone needs

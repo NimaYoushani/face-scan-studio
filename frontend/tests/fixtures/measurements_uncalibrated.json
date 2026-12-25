@@ -1,0 +1,617 @@
+{
+ "schema_version": "1.0",
+ "definition_version": "1.0",
+ "coordinate_space": "face_local_3d",
+ "reference_unit": "relative_unit (face width = 1)",
+ "calibration_status": "not_calibrated",
+ "calibration_profile_id": "ae978f5c-e850-402f-8730-0702e1db1355",
+ "unit_policy": "mm values exist only with a metric calibration profile; otherwise value is null and status is not_calibrated. Ratios and relative sizes are dimensionless.",
+ "disclaimer": "شاخص‌های هندسی توصیفی‌اند؛ معیار زیبایی، تشخیص پزشکی یا ارزیابی سلامت نیستند و نقاط مش MediaPipe با نقاط آناتومیک بالینی دقیقاً یکی نیستند.",
+ "status_counts": {
+  "not_calibrated": 10,
+  "available": 8
+ },
+ "measurements": [
+  {
+   "id": "m_face_width",
+   "key": "face_width",
+   "name_fa": "عرض صورت",
+   "category": "width",
+   "kind": "metric_distance",
+   "group": null,
+   "value": null,
+   "unit": "mm",
+   "status": "not_calibrated",
+   "uncertainty": null,
+   "relative": {
+    "value": 1.0,
+    "unit": "ratio",
+    "reference": "face_width",
+    "uncertainty": {
+     "value": 0.023237,
+     "unit": "ratio",
+     "kind": "estimated_1sigma",
+     "basis": "frame_and_view_spread"
+    }
+   },
+   "confidence": 0.65556,
+   "method": "euclidean_distance_3d",
+   "formula": "|| P(right_face_edge) - P(left_face_edge) ||",
+   "input_landmark_ids": [
+    "right_face_edge",
+    "left_face_edge"
+   ],
+   "definition_note": "فاصلهٔ نقاط لبهٔ مش (۲۳۴ و ۴۵۴)؛ عرض دوگونه‌ای (bizygomatic) بالینی نیست.",
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_face_height",
+   "key": "face_height",
+   "name_fa": "ارتفاع صورت",
+   "category": "length",
+   "kind": "metric_distance",
+   "group": null,
+   "value": null,
+   "unit": "mm",
+   "status": "not_calibrated",
+   "uncertainty": null,
+   "relative": {
+    "value": 1.373027,
+    "unit": "ratio",
+    "reference": "face_width",
+    "uncertainty": {
+     "value": 0.025179,
+     "unit": "ratio",
+     "kind": "estimated_1sigma",
+     "basis": "frame_and_view_spread"
+    }
+   },
+   "confidence": 0.62377,
+   "method": "euclidean_distance_3d",
+   "formula": "|| P(forehead_top) - P(chin_bottom) ||",
+   "input_landmark_ids": [
+    "forehead_top",
+    "chin_bottom"
+   ],
+   "definition_note": "از بالاترین نقطهٔ مش (۱۰، نه خط رویش مو) تا پایین چانه (۱۵۲).",
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_interocular_distance",
+   "key": "interocular_distance",
+   "name_fa": "فاصلهٔ مراکز عنبیه‌ها",
+   "category": "width",
+   "kind": "metric_distance",
+   "group": null,
+   "value": null,
+   "unit": "mm",
+   "status": "not_calibrated",
+   "uncertainty": null,
+   "relative": {
+    "value": 0.464644,
+    "unit": "ratio",
+    "reference": "face_width",
+    "uncertainty": {
+     "value": 0.008256,
+     "unit": "ratio",
+     "kind": "estimated_1sigma",
+     "basis": "frame_and_view_spread"
+    }
+   },
+   "confidence": 0.880739,
+   "method": "euclidean_distance_3d",
+   "formula": "|| P(right_iris_center) - P(left_iris_center) ||",
+   "input_landmark_ids": [
+    "right_iris_center",
+    "left_iris_center"
+   ],
+   "definition_note": "فاصلهٔ بین مرکز دو عنبیه (۴۶۸ و ۴۷۳)؛ برابر IPD بالینی تضمین نمی‌شود.",
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_inner_canthal_distance",
+   "key": "inner_canthal_distance",
+   "name_fa": "فاصلهٔ گوشه‌های داخلی چشم‌ها",
+   "category": "width",
+   "kind": "metric_distance",
+   "group": null,
+   "value": null,
+   "unit": "mm",
+   "status": "not_calibrated",
+   "uncertainty": null,
+   "relative": {
+    "value": 0.243918,
+    "unit": "ratio",
+    "reference": "face_width",
+    "uncertainty": {
+     "value": 0.006644,
+     "unit": "ratio",
+     "kind": "estimated_1sigma",
+     "basis": "frame_and_view_spread"
+    }
+   },
+   "confidence": 0.902925,
+   "method": "euclidean_distance_3d",
+   "formula": "|| P(right_eye_inner) - P(left_eye_inner) ||",
+   "input_landmark_ids": [
+    "right_eye_inner",
+    "left_eye_inner"
+   ],
+   "definition_note": null,
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_outer_canthal_distance",
+   "key": "outer_canthal_distance",
+   "name_fa": "فاصلهٔ گوشه‌های خارجی چشم‌ها",
+   "category": "width",
+   "kind": "metric_distance",
+   "group": null,
+   "value": null,
+   "unit": "mm",
+   "status": "not_calibrated",
+   "uncertainty": null,
+   "relative": {
+    "value": 0.681724,
+    "unit": "ratio",
+    "reference": "face_width",
+    "uncertainty": {
+     "value": 0.012379,
+     "unit": "ratio",
+     "kind": "estimated_1sigma",
+     "basis": "frame_and_view_spread"
+    }
+   },
+   "confidence": 0.823004,
+   "method": "euclidean_distance_3d",
+   "formula": "|| P(right_eye_outer) - P(left_eye_outer) ||",
+   "input_landmark_ids": [
+    "right_eye_outer",
+    "left_eye_outer"
+   ],
+   "definition_note": null,
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_nose_width",
+   "key": "nose_width",
+   "name_fa": "عرض بینی",
+   "category": "width",
+   "kind": "metric_distance",
+   "group": null,
+   "value": null,
+   "unit": "mm",
+   "status": "not_calibrated",
+   "uncertainty": null,
+   "relative": {
+    "value": 0.261788,
+    "unit": "ratio",
+    "reference": "face_width",
+    "uncertainty": {
+     "value": 0.009,
+     "unit": "ratio",
+     "kind": "estimated_1sigma",
+     "basis": "frame_and_view_spread"
+    }
+   },
+   "confidence": 0.872445,
+   "method": "euclidean_distance_3d",
+   "formula": "|| P(right_nose_alar) - P(left_nose_alar) ||",
+   "input_landmark_ids": [
+    "right_nose_alar",
+    "left_nose_alar"
+   ],
+   "definition_note": null,
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_nose_length",
+   "key": "nose_length",
+   "name_fa": "طول بینی",
+   "category": "length",
+   "kind": "metric_distance",
+   "group": null,
+   "value": null,
+   "unit": "mm",
+   "status": "not_calibrated",
+   "uncertainty": null,
+   "relative": {
+    "value": 0.437193,
+    "unit": "ratio",
+    "reference": "face_width",
+    "uncertainty": {
+     "value": 0.014266,
+     "unit": "ratio",
+     "kind": "estimated_1sigma",
+     "basis": "frame_and_view_spread"
+    }
+   },
+   "confidence": 0.739077,
+   "method": "euclidean_distance_3d",
+   "formula": "|| P(nasal_root) - P(nose_tip) ||",
+   "input_landmark_ids": [
+    "nasal_root",
+    "nose_tip"
+   ],
+   "definition_note": "از ریشهٔ بینی (۱۶۸) تا نوک بینی (۱).",
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_mouth_width",
+   "key": "mouth_width",
+   "name_fa": "عرض دهان",
+   "category": "width",
+   "kind": "metric_distance",
+   "group": null,
+   "value": null,
+   "unit": "mm",
+   "status": "not_calibrated",
+   "uncertainty": null,
+   "relative": {
+    "value": 0.369474,
+    "unit": "ratio",
+    "reference": "face_width",
+    "uncertainty": {
+     "value": 0.010842,
+     "unit": "ratio",
+     "kind": "estimated_1sigma",
+     "basis": "frame_and_view_spread"
+    }
+   },
+   "confidence": 0.837804,
+   "method": "euclidean_distance_3d",
+   "formula": "|| P(right_mouth_corner) - P(left_mouth_corner) ||",
+   "input_landmark_ids": [
+    "right_mouth_corner",
+    "left_mouth_corner"
+   ],
+   "definition_note": null,
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_cheek_width",
+   "key": "cheek_width",
+   "name_fa": "عرض گونه‌ها (کانتور)",
+   "category": "width",
+   "kind": "metric_distance",
+   "group": null,
+   "value": null,
+   "unit": "mm",
+   "status": "not_calibrated",
+   "uncertainty": null,
+   "relative": {
+    "value": 0.976807,
+    "unit": "ratio",
+    "reference": "face_width",
+    "uncertainty": {
+     "value": 0.02343,
+     "unit": "ratio",
+     "kind": "estimated_1sigma",
+     "basis": "frame_and_view_spread"
+    }
+   },
+   "confidence": 0.664398,
+   "method": "euclidean_distance_3d",
+   "formula": "|| P(right_cheek) - P(left_cheek) ||",
+   "input_landmark_ids": [
+    "right_cheek",
+    "left_cheek"
+   ],
+   "definition_note": "فاصلهٔ دو نقطهٔ کانتور گونه (۹۳ و ۳۲۳).",
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_jaw_width",
+   "key": "jaw_width",
+   "name_fa": "عرض فک (کانتور)",
+   "category": "width",
+   "kind": "metric_distance",
+   "group": null,
+   "value": null,
+   "unit": "mm",
+   "status": "not_calibrated",
+   "uncertainty": null,
+   "relative": {
+    "value": 0.774507,
+    "unit": "ratio",
+    "reference": "face_width",
+    "uncertainty": {
+     "value": 0.020023,
+     "unit": "ratio",
+     "kind": "estimated_1sigma",
+     "basis": "frame_and_view_spread"
+    }
+   },
+   "confidence": 0.715598,
+   "method": "euclidean_distance_3d",
+   "formula": "|| P(right_jaw) - P(left_jaw) ||",
+   "input_landmark_ids": [
+    "right_jaw",
+    "left_jaw"
+   ],
+   "definition_note": "فاصلهٔ دو نقطهٔ کانتور فک (۵۸ و ۲۸۸).",
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_face_height_to_width_ratio",
+   "key": "face_height_to_width_ratio",
+   "name_fa": "نسبت ارتفاع به عرض صورت",
+   "category": "ratio",
+   "kind": "ratio",
+   "group": null,
+   "value": 1.373027,
+   "unit": "ratio",
+   "status": "available",
+   "uncertainty": {
+    "value": 0.040643,
+    "unit": "ratio",
+    "kind": "estimated_1sigma",
+    "basis": "first_order_propagation_of_landmark_spread"
+   },
+   "relative": null,
+   "confidence": 0.62377,
+   "method": "ratio_of_distances",
+   "formula": "face_height / face_width",
+   "input_landmark_ids": [
+    "forehead_top",
+    "chin_bottom",
+    "right_face_edge",
+    "left_face_edge"
+   ],
+   "definition_note": null,
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_nose_width_to_face_width_ratio",
+   "key": "nose_width_to_face_width_ratio",
+   "name_fa": "نسبت عرض بینی به عرض صورت",
+   "category": "ratio",
+   "kind": "ratio",
+   "group": null,
+   "value": 0.261788,
+   "unit": "ratio",
+   "status": "available",
+   "uncertainty": {
+    "value": 0.010863,
+    "unit": "ratio",
+    "kind": "estimated_1sigma",
+    "basis": "first_order_propagation_of_landmark_spread"
+   },
+   "relative": null,
+   "confidence": 0.65556,
+   "method": "ratio_of_distances",
+   "formula": "nose_width / face_width",
+   "input_landmark_ids": [
+    "right_nose_alar",
+    "left_nose_alar",
+    "right_face_edge",
+    "left_face_edge"
+   ],
+   "definition_note": null,
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_mouth_width_to_face_width_ratio",
+   "key": "mouth_width_to_face_width_ratio",
+   "name_fa": "نسبت عرض دهان به عرض صورت",
+   "category": "ratio",
+   "kind": "ratio",
+   "group": null,
+   "value": 0.369474,
+   "unit": "ratio",
+   "status": "available",
+   "uncertainty": {
+    "value": 0.01383,
+    "unit": "ratio",
+    "kind": "estimated_1sigma",
+    "basis": "first_order_propagation_of_landmark_spread"
+   },
+   "relative": null,
+   "confidence": 0.65556,
+   "method": "ratio_of_distances",
+   "formula": "mouth_width / face_width",
+   "input_landmark_ids": [
+    "right_mouth_corner",
+    "left_mouth_corner",
+    "right_face_edge",
+    "left_face_edge"
+   ],
+   "definition_note": null,
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_interocular_to_face_width_ratio",
+   "key": "interocular_to_face_width_ratio",
+   "name_fa": "نسبت فاصلهٔ عنبیه‌ها به عرض صورت",
+   "category": "ratio",
+   "kind": "ratio",
+   "group": null,
+   "value": 0.464644,
+   "unit": "ratio",
+   "status": "available",
+   "uncertainty": {
+    "value": 0.013592,
+    "unit": "ratio",
+    "kind": "estimated_1sigma",
+    "basis": "first_order_propagation_of_landmark_spread"
+   },
+   "relative": null,
+   "confidence": 0.65556,
+   "method": "ratio_of_distances",
+   "formula": "interocular_distance / face_width",
+   "input_landmark_ids": [
+    "right_iris_center",
+    "left_iris_center",
+    "right_face_edge",
+    "left_face_edge"
+   ],
+   "definition_note": null,
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_facial_thirds_upper_ratio",
+   "key": "facial_thirds_upper_ratio",
+   "name_fa": "سوم بالایی صورت (مش)",
+   "category": "proportion",
+   "kind": "ratio",
+   "group": "facial_thirds",
+   "value": 0.260043,
+   "unit": "ratio",
+   "status": "available",
+   "uncertainty": {
+    "value": 0.014876,
+    "unit": "ratio",
+    "kind": "estimated_1sigma",
+    "basis": "first_order_propagation_of_landmark_spread"
+   },
+   "relative": null,
+   "confidence": 0.62377,
+   "method": "vertical_extent_share",
+   "formula": "|y(forehead_top) - y(brow_line_midpoint)| / sum of the three vertical extents (forehead_top, brow_line_midpoint, subnasale, chin_bottom)",
+   "input_landmark_ids": [
+    "forehead_top",
+    "brow_line_midpoint",
+    "subnasale",
+    "chin_bottom"
+   ],
+   "definition_note": "تقسیم سه‌گانهٔ مبتنی بر مش (از بالای مش، نه خط رویش مو)؛ با سه‌گانهٔ بالینی برابر نیست.",
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_facial_thirds_middle_ratio",
+   "key": "facial_thirds_middle_ratio",
+   "name_fa": "سوم میانی صورت (مش)",
+   "category": "proportion",
+   "kind": "ratio",
+   "group": "facial_thirds",
+   "value": 0.401577,
+   "unit": "ratio",
+   "status": "available",
+   "uncertainty": {
+    "value": 0.009481,
+    "unit": "ratio",
+    "kind": "estimated_1sigma",
+    "basis": "first_order_propagation_of_landmark_spread"
+   },
+   "relative": null,
+   "confidence": 0.62377,
+   "method": "vertical_extent_share",
+   "formula": "|y(brow_line_midpoint) - y(subnasale)| / sum of the three vertical extents (forehead_top, brow_line_midpoint, subnasale, chin_bottom)",
+   "input_landmark_ids": [
+    "forehead_top",
+    "brow_line_midpoint",
+    "subnasale",
+    "chin_bottom"
+   ],
+   "definition_note": "تقسیم سه‌گانهٔ مبتنی بر مش (از بالای مش، نه خط رویش مو)؛ با سه‌گانهٔ بالینی برابر نیست.",
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_facial_thirds_lower_ratio",
+   "key": "facial_thirds_lower_ratio",
+   "name_fa": "سوم پایینی صورت (مش)",
+   "category": "proportion",
+   "kind": "ratio",
+   "group": "facial_thirds",
+   "value": 0.338381,
+   "unit": "ratio",
+   "status": "available",
+   "uncertainty": {
+    "value": 0.014603,
+    "unit": "ratio",
+    "kind": "estimated_1sigma",
+    "basis": "first_order_propagation_of_landmark_spread"
+   },
+   "relative": null,
+   "confidence": 0.62377,
+   "method": "vertical_extent_share",
+   "formula": "|y(subnasale) - y(chin_bottom)| / sum of the three vertical extents (forehead_top, brow_line_midpoint, subnasale, chin_bottom)",
+   "input_landmark_ids": [
+    "forehead_top",
+    "brow_line_midpoint",
+    "subnasale",
+    "chin_bottom"
+   ],
+   "definition_note": "تقسیم سه‌گانهٔ مبتنی بر مش (از بالای مش، نه خط رویش مو)؛ با سه‌گانهٔ بالینی برابر نیست.",
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  },
+  {
+   "id": "m_bilateral_symmetry",
+   "key": "bilateral_symmetry",
+   "name_fa": "تقارن دوطرفه",
+   "category": "symmetry",
+   "kind": "symmetry",
+   "group": null,
+   "value": 0.998725,
+   "unit": "ratio",
+   "status": "available",
+   "uncertainty": {
+    "value": 0.001595,
+    "unit": "ratio",
+    "kind": "estimated_1sigma",
+    "basis": "mean_pair_confidence_spread"
+   },
+   "relative": null,
+   "confidence": 0.815836,
+   "method": "mirror_pair_residual",
+   "formula": "1 - mean_i( || L_i - reflect(R_i) || ) over mirror pairs, reflection in the best-fit mid-sagittal plane, in face widths",
+   "input_landmark_ids": [],
+   "definition_note": "۱ = کاملاً متقارن نسبت به صفحهٔ میانی برآوردشده؛ فقط نقاط متناظر مش، نه کل بافت صورت.",
+   "warnings": [],
+   "definition_version": "1.0",
+   "coordinate_space": "face_local_3d",
+   "calibration_profile_id": null
+  }
+ ]
+}

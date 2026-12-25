@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://facescan.local/schemas/common.schema.json",
+  "title": "FaceScan Studio - common definitions",
+  "description": "Shared definitions. Coordinate spaces and units follow spec §31.1/§31.2; every coordinate must name both.",
+  "$defs": {
+    "schema_version": { "const": "1.0", "description": "Version of the file's own schema; the validator compares it with manifest.schema_versions." },
+    "uuid": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" },
+    "iso_datetime": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$", "description": "ISO-8601, UTC preferred." },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "coordinate_space": { "enum": ["image_normalized", "image_pixel", "mediapipe_relative_3d", "camera_3d", "face_local_3d", "world_3d"] },
+    "unit": { "enum": ["normalized", "pixel", "relative_unit", "mm", "cm", "m", "ratio", "degree"] },
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "number_or_null": { "type": ["number", "null"] },
+    "unit_interval_or_null": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "calibration_status": { "enum": ["not_calibrated", "scale_calibrated", "metric_estimated", "validated_metric"] },
+    "measurement_status": { "enum": ["available", "estimated", "not_calibrated", "not_visible", "low_confidence", "not_available", "failed_validation"] },
+    "quality_status": { "enum": ["acceptable", "limited", "insufficient"] },
+    "pose": {
+      "type": "object",
+      "required": ["yaw", "pitch", "roll", "unit"],
+      "properties": { "yaw": { "type": "number" }, "pitch": { "type": "number" }, "roll": { "type": "number" }, "unit": { "const": "degree" } }
+    },
+    "package_path": { "type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_\\-./]*$", "not": { "anyOf": [ { "pattern": "\\.\\." }, { "pattern": "//" } ] } }
+  }
+}

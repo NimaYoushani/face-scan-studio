@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://facescan.local/schemas/training_record.schema.json",
+  "title": "training/training_record.json",
+  "description": "Provenance + consent record that accompanies any training/research export. Exists only with the separate training_export consent. Face geometry stays re-identifiable even without a name.",
+  "type": "object",
+  "required": ["schema_version", "record_type", "scan_id", "created_at", "eligible", "ineligible_reasons", "provenance", "consent", "license", "inclusion_criteria", "usage_limits", "reidentification_note", "files", "contains_images"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "record_type": { "const": "face_geometry_training_record" },
+    "scan_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "created_at": { "$ref": "common.schema.json#/$defs/iso_datetime" },
+    "eligible": { "type": "boolean" },
+    "ineligible_reasons": { "type": "array", "items": { "type": "string" } },
+    "provenance": {
+      "type": "object", "required": ["app", "model", "mapping_version", "measurement_definition_version", "schema_versions", "calibration_status", "synthetic"],
+      "properties": { "app": { "type": "string" }, "model": { "type": "object" }, "mapping_version": { "type": "string" }, "measurement_definition_version": { "type": "string" }, "schema_versions": { "type": "object" }, "calibration_status": { "$ref": "common.schema.json#/$defs/calibration_status" }, "device": { "type": ["string", "null"] }, "synthetic": { "type": "boolean" } }
+    },
+    "consent": {
+      "type": "object", "required": ["training_export", "policy_version", "scope"],
+      "properties": { "training_export": { "type": "object", "required": ["granted"], "properties": { "granted": { "const": true } } }, "policy_version": { "type": "string" }, "scope": { "type": "string" } }
+    },
+    "license": { "type": "object", "required": ["identifier", "description"] },
+    "inclusion_criteria": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "usage_limits": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "reidentification_note": { "type": "string", "minLength": 10 },
+    "files": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/package_path" } },
+    "contains_images": { "type": "boolean" }
+  },
+  "allOf": [
+    { "if": { "properties": { "provenance": { "properties": { "synthetic": { "const": true } } } } }, "then": { "properties": { "eligible": { "const": false } } } },
+    { "if": { "properties": { "eligible": { "const": false } }, "required": ["eligible"] }, "then": { "properties": { "ineligible_reasons": { "minItems": 1 } } } }
+  ]
+}

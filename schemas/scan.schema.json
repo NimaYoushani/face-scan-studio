@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://facescan.local/schemas/scan.schema.json",
+  "title": "scan.json",
+  "description": "Scan metadata: what was captured, how, with which engine/thresholds, consent, and the state of the result.",
+  "type": "object",
+  "required": ["schema_version", "scan_id", "created_at", "status", "app", "engine", "capture", "guided_scan", "selected_frames", "quality_summary", "calibration", "mesh", "consent", "thresholds"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "scan_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "created_at": { "$ref": "common.schema.json#/$defs/iso_datetime" },
+    "started_at": { "oneOf": [ { "$ref": "common.schema.json#/$defs/iso_datetime" }, { "type": "null" } ] },
+    "completed_at": { "oneOf": [ { "$ref": "common.schema.json#/$defs/iso_datetime" }, { "type": "null" } ] },
+    "status": { "enum": ["completed", "interrupted"], "description": "Packages exist only for scans that produced a model; 'interrupted' = the camera link dropped but valid data existed." },
+    "finalize_reason": { "enum": ["completed", "stopped_by_user", "interrupted"] },
+    "interruption": { "type": ["object", "null"] },
+    "app": { "type": "object", "required": ["name", "version", "package_version"], "properties": { "name": { "type": "string" }, "version": { "type": "string" }, "package_version": { "type": "string" } } },
+    "engine": {
+      "type": "object",
+      "required": ["provider", "synthetic", "model", "mapping_version", "measurement_definition_version", "fusion"],
+      "properties": {
+        "provider": { "enum": ["mediapipe", "synthetic"] },
+        "synthetic": { "type": "boolean", "description": "true = demo data from the synthetic face; no real person." },
+        "model": {
+          "type": "object",
+          "required": ["provider", "name", "synthetic"],
+          "properties": { "provider": { "type": "string" }, "name": { "type": "string" }, "file": { "type": ["string", "null"] }, "sha256": { "type": ["string", "null"] }, "mediapipe_version": { "type": ["string", "null"] }, "synthetic": { "type": "boolean" } }
+        },
+        "mapping_version": { "type": "string" },
+        "measurement_definition_version": { "type": "string" },
+        "fusion": { "type": "object", "required": ["method", "views", "frame_ids"], "properties": { "method": { "type": "string" }, "views": { "type": "integer", "minimum": 1 }, "frame_ids": { "type": "array", "items": { "type": "integer" } } } }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "required": ["device", "frame_counts"],
+      "properties": {
+        "device": { "type": "object" },
+        "frame_counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "rates": { "type": "object" }
+      }
+    },
+    "guided_scan": {
+      "type": "object",
+      "required": ["stages", "required_stages_complete"],
+      "properties": {
+        "stages": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "object", "required": ["key", "required", "status"], "properties": { "key": { "type": "string" }, "required": { "type": "boolean" }, "status": { "enum": ["pending", "active", "done", "skipped"] } } }
+        },
+        "required_stages_complete": { "type": "boolean" }
+      }
+    },
+    "selected_frames": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["frame_id", "stage", "pose", "score", "quality", "image_size", "image_file"],
+        "properties": {
+          "frame_id": { "type": "integer", "minimum": 0 }, "stage": { "type": "string" },
+          "received_at": { "type": ["string", "null"] }, "pose": { "$ref": "common.schema.json#/$defs/pose" },
+          "score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "quality": { "type": "object", "required": ["status", "dims"] },
+          "image_size": { "type": "object", "required": ["width", "height"], "properties": { "width": { "type": "integer", "minimum": 1 }, "height": { "type": "integer", "minimum": 1 } } },
+          "image_file": { "oneOf": [ { "$ref": "common.schema.json#/$defs/package_path" }, { "type": "null" } ] }
+        }
+      }
+    },
+    "quality_summary": {
+      "type": "object", "required": ["status", "limitations", "file"],
+      "properties": { "status": { "$ref": "common.schema.json#/$defs/quality_status" }, "limitations": { "type": "array", "items": { "type": "string" } }, "file": { "const": "quality.json" } }
+    },
+    "calibration": {
+      "type": "object", "required": ["status", "method", "profile_id", "experimental", "file"],
+      "properties": { "status": { "$ref": "common.schema.json#/$defs/calibration_status" }, "method": { "enum": ["none", "iris_prior"] }, "profile_id": { "$ref": "common.schema.json#/$defs/uuid" }, "experimental": { "type": "boolean" }, "file": { "const": "calibration.json" } }
+    },
+    "mesh": {
+      "type": "object",
+      "required": ["status", "vertex_count", "triangle_count", "landmark_count", "coordinate_space", "unit_glb", "unit_ply", "metric", "files"],
+      "properties": {
+        "status": { "const": "approximate" },
+        "vertex_count": { "type": "integer", "minimum": 4 }, "triangle_count": { "type": "integer", "minimum": 1 }, "landmark_count": { "type": "integer", "minimum": 4 },
+        "coordinate_space": { "const": "face_local_3d" },
+        "unit_glb": { "enum": ["m", "relative_unit"] }, "unit_ply": { "enum": ["mm", "relative_unit"] },
+        "metric": { "type": "boolean" },
+        "files": { "type": "object", "required": ["glb", "ply"], "properties": { "glb": { "const": "face_model.glb" }, "ply": { "const": "geometry.ply" } } }
+      },
+      "allOf": [
+        { "if": { "properties": { "metric": { "const": true } }, "required": ["metric"] }, "then": { "properties": { "unit_glb": { "const": "m" }, "unit_ply": { "const": "mm" } } } },
+        { "if": { "properties": { "metric": { "const": false } }, "required": ["metric"] }, "then": { "properties": { "unit_glb": { "const": "relative_unit" }, "unit_ply": { "const": "relative_unit" } } } }
+      ]
+    },
+    "consent": {
+      "type": "object", "required": ["policy_version", "items"],
+      "properties": {
+        "policy_version": { "type": "string" },
+        "items": {
+          "type": "object", "required": ["processing", "store_frames", "training_export", "cloud_sync"],
+          "properties": {
+            "processing": { "$ref": "#/$defs/consent_item" }, "store_frames": { "$ref": "#/$defs/consent_item" },
+            "training_export": { "$ref": "#/$defs/consent_item" },
+            "cloud_sync": { "type": "object", "required": ["granted"], "properties": { "granted": { "const": false } } }
+          }
+        }
+      }
+    },
+    "thresholds": { "type": "object", "required": ["quality", "guided", "limits"] }
+  },
+  "$defs": {
+    "consent_item": { "type": "object", "required": ["granted", "granted_at", "required"], "properties": { "granted": { "type": "boolean" }, "granted_at": { "type": ["string", "null"] }, "required": { "type": "boolean" } } }
+  },
+  "allOf": [
+    { "if": { "properties": { "calibration": { "properties": { "status": { "const": "not_calibrated" } } } } }, "then": { "properties": { "mesh": { "properties": { "metric": { "const": false } } } } } }
+  ]
+}
