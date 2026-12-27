@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:111827,55:164E63,100:06B6D4&height=180&section=header&text=FaceScan%20Studio&fontSize=42&fontColor=FFFFFF&fontAlignY=38&desc=Guided%203D%20Face%20Scanning%20Demo&descAlignY=60&descSize=16" alt="FaceScan Studio banner" width="100%" />
+  <img src="docs/banner.svg" alt="FaceScan Studio banner" width="100%" />
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/Python-Backend-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
